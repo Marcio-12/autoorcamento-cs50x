@@ -1,0 +1,71 @@
+{% extends "layout.html" %}
+{% block title %}Orçamentos{% endblock %}
+
+{% block main %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Orçamentos</h2>
+        <a href="/new_quote" class="btn btn-primary">+ Novo Orçamento</a>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="card summary-card p-3 bg-white">
+                <span class="text-muted">Total Aprovado</span>
+                <h4 class="text-success mb-0">{{ total_approved | brl }}</h4>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card summary-card p-3 bg-white">
+                <span class="text-muted">Total Pendente</span>
+                <h4 class="text-warning mb-0">{{ total_pending | brl }}</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped bg-white shadow-sm align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Cliente</th>
+                    <th>Veículo</th>
+                    <th>Serviço</th>
+                    <th>Material</th>
+                    <th>Valor</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for q in quotes %}
+                    <tr>
+                        <td>{{ q.client_name }}<br><small class="text-muted">{{ q.phone }}</small></td>
+                        <td>{{ q.vehicle }}</td>
+                        <td>{{ q.service }}</td>
+                        <td>{{ q.film_type }}</td>
+                        <td>{{ q.price | brl }}</td>
+                        <td>
+                            <form action="/update_status" method="post" class="d-flex gap-1">
+                                <input type="hidden" name="quote_id" value="{{ q.id }}">
+                                <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                                    <option value="Pendente" {% if q.status == 'Pendente' %}selected{% endif %}>Pendente</option>
+                                    <option value="Aprovado" {% if q.status == 'Aprovado' %}selected{% endif %}>Aprovado</option>
+                                    <option value="Cancelado" {% if q.status == 'Cancelado' %}selected{% endif %}>Cancelado</option>
+                                </select>
+                            </form>
+                        </td>
+                        <td>
+                            <form action="/delete_quote" method="post" onsubmit="return confirm('Excluir este orçamento?');">
+                                <input type="hidden" name="quote_id" value="{{ q.id }}">
+                                <button class="btn btn-sm btn-outline-danger" type="submit">Excluir</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">Nenhum orçamento cadastrado ainda.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

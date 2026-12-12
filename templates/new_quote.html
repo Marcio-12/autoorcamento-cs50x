@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+{% block title %}Novo Orçamento{% endblock %}
+
+{% block main %}
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card p-4 shadow-sm">
+                <h3 class="mb-3">Novo Orçamento</h3>
+                {% if not clients %}
+                    <div class="alert alert-warning">
+                        Precisas de cadastrar pelo menos um cliente antes de criar um orçamento.
+                        <a href="/clients">Cadastrar cliente</a>.
+                    </div>
+                {% else %}
+                    <form action="/new_quote" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Cliente</label>
+                            <select class="form-select" name="client_id" required>
+                                <option disabled selected value="">Selecione um cliente</option>
+                                {% for c in clients %}
+                                    <option value="{{ c.id }}">{{ c.name }} ({{ c.vehicle }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Serviço</label>
+                            <input class="form-control" name="service" placeholder="Ex: Película completa, PPF frontal..." type="text" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Material / Película</label>
+                            <input class="form-control" name="film_type" placeholder="Ex: Nano Cerâmica, Carbono, PPF..." type="text" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Valor (R$)</label>
+                            <input class="form-control" name="price" placeholder="Ex: 850.00" type="number" step="0.01" min="1" required>
+                        </div>
+                        <button class="btn btn-primary w-100" type="submit">Criar Orçamento</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

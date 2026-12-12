@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+{% block title %}Clientes{% endblock %}
+
+{% block main %}
+    <h2 class="mb-3">Clientes</h2>
+
+    <div class="card p-3 mb-4 shadow-sm">
+        <h5 class="mb-3">Cadastrar Novo Cliente</h5>
+        <form action="/clients" method="post" class="row g-2">
+            <div class="col-md-4">
+                <input class="form-control" name="name" placeholder="Nome completo" type="text" required>
+            </div>
+            <div class="col-md-3">
+                <input class="form-control" name="phone" placeholder="Telefone / WhatsApp" type="text" required>
+            </div>
+            <div class="col-md-3">
+                <input class="form-control" name="vehicle" placeholder="Veículo / Placa" type="text" required>
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-primary w-100" type="submit">Salvar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped bg-white shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Nome</th>
+                    <th>Telefone</th>
+                    <th>Veículo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in clients %}
+                    <tr>
+                        <td>{{ c.name }}</td>
+                        <td>{{ c.phone }}</td>
+                        <td>{{ c.vehicle }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="3" class="text-center text-muted">Nenhum cliente cadastrado ainda.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

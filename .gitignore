@@ -1,0 +1,5 @@
+flask_session/
+project.db
+__pycache__/
+*.pyc
+.env
